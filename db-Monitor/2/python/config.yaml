@@ -1,0 +1,48 @@
+snmp:
+  community: public
+  host: 192.168.1.100  # SNMP card/module IP
+  port: 161
+  oids:
+    temperature: .1.3.6.1.4.1.999.1.1 #exemple  
+    cooling_airflow: .1.3.6.1.4.1.999.1.2   #exemple
+    power_draw: .1.3.6.1.4.1.999.1.3    #exemple
+    humidity: .1.3.6.1.4.1.999.1.4    #exemple
+    gas : .1.3.6.1.4.1.999.1.5    #exemple
+    vabration : .1.3.6.1.4.1.999.1.6  
+alerts:
+  thresholds:
+    temperature:
+      warning: 22  #°c
+      critical: 26
+
+    cooling_airflow:
+      warning: 150  # CFM
+      critical: 100
+
+    power_draw:
+      warning: 500 
+      critical: 600   # Watts
+
+    humidity:
+      warning:
+        val1 : 40
+        val2 : 60  #% 
+      critical:
+        val1 : 35
+        vals : 65
+  
+    gas :
+      warning: 15  # CFM
+      critical: 25
+      
+    vibation :
+      warning: 20  
+      critical: 25  
+
+email:
+  smtp_serveer: smtp.domain.com
+  smtp_port: 587
+  sender: monitoring@domain.com
+  recipient: admin@domain.com
+database:
+  path: /opt/db_monitor/sensor_data.db #yyy.db

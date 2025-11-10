@@ -1,0 +1,606 @@
+ :root {
+            --dark-bg: #0A0A0A;
+            --darker-bg: #050505;
+            --primary-accent: #00CED1;
+            --secondary-accent: #4B0082;
+            --text-color: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --form-bg: #1F1F1F;
+            --form-input-bg: #0A0A0A;
+            --card-border: 2px solid ;
+            --glass-effect: rgba(10, 10, 10, 0.6);
+            --nav-height: 70px;
+        }
+
+        body.light-mode {
+            --dark-bg: #EAE6F3;
+            --darker-bg: #F8F8FA;
+            --primary-accent: #8A2BE2; /* Updated to match welcomeTai.php */
+            --secondary-accent: #BA55D3; /* Updated to match welcomeTai.php */
+            --text-color: #2C0F4A;
+            --text-secondary: #6A5B7F;
+            --border-color: rgba(138, 43, 226, 0.15);
+            --form-bg: #FFFFFF;
+            --form-input-bg: #F8F8FA;
+            --card-border: 2px solid rgba(138, 43, 226, 0.15);
+            --glass-effect: rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background: var(--dark-bg);
+            padding-top: var(--nav-height);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background: var(--glass-effect);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        body.light-mode .navbar {
+            background: var(--glass-effect);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-mode .navbar.scrolled {
+            background: var(--glass-effect);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        body.light-mode .navbar-brand {
+            color: var(--text-color);
+        }
+
+        .navbar-logo {
+            width: 70px;
+            height: 32px;
+            background-color: rgba(0, 0, 0, 0);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            color: var(--text-color);
+        }
+
+        body.light-mode .navbar-logo {
+            background-color:rgba(186, 85, 211, 0);
+            color: var(--text-color);
+        }
+
+        .navbar-logo svg {
+            fill: currentColor;
+        }
+
+        .navbar-tagline {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.7;
+            margin-left: 5px;
+        }
+
+        body.light-mode .navbar-brand .navbar-tagline {
+            color: var(--text-secondary);
+        }
+
+        .navbar-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .navbar-links .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        body.light-mode .navbar-links .nav-link {
+            color: var(--text-color);
+        }
+
+        .navbar-links .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            background-color: var(--primary-accent);
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-links .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .navbar-links .nav-link:hover {
+            color: var(--primary-accent);
+        }
+
+        .navbar-button {
+            background-color: var(--secondary-accent);
+            color: var(--text-color);
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .navbar-button:hover {
+            background-color: #360060;
+            transform: translateY(-2px);
+        }
+
+        body.light-mode .navbar-button {
+            background-color: var(--primary-accent);
+            color: var(--text-color);
+        }
+        body.light-mode .navbar-button:hover {
+            background-color: #6D20B0;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(5, 5, 5, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .cursor-light {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(
+                circle at center,
+                rgba(0, 206, 209, 0.25) 0%,
+                rgba(0, 206, 209, 0.15) 50%,
+                transparent 60%
+            );
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            opacity: 0;
+            filter: blur(60px);
+            transition: opacity 1s ease;
+        }
+
+        body.light-mode .cursor-light {
+            background: radial-gradient(
+                circle at center,
+                rgba(138, 43, 226, 0.25) 0%,
+                rgba(138, 43, 226, 0.15) 50%,
+                transparent 60%
+            );
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(236, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.4);
+        }
+
+        body.light-mode .particle {
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.2);
+        }
+
+        .cursor-particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .cursor-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: whitesmoke;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s ease;
+            box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        body.light-mode .cursor-particle {
+            background-color: #2C0F4A;
+            box-shadow: 0 0 5px 2px rgba(44, 15, 74, 0.5);
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(to right, rgba(255,255,255,0.8), transparent);
+            border-radius: 50%;
+            filter: drop_shadow(0 0 6px rgba(0, 206, 209, 0.8));
+            animation: shoot linear;
+            z-index: -1;
+        }
+
+        body.light-mode .shooting-star {
+            background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);
+            filter: drop_shadow(0 0 6px rgba(138, 43, 226, 0.8));
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(100vw) translateY(0);
+                opacity: 1;
+                width: 4px;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-300px) translateY(150px);
+                opacity: 0;
+                width: 200px;
+            }
+        }
+
+        .main-content-area {
+            min-height: calc(100vh - var(--nav-height));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 600px;
+            background: var(--form-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: var(--card-border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        body.light-mode .form-card {
+            background: var(--form-bg);
+            border: var(--card-border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-card h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        body.light-mode .form-card h1 {
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+
+        body.light-mode label {
+            color: var(--text-color);
+        }
+
+        input[type="number"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background: var(--form-input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--text-color);
+            transition: all 0.3s;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        body.light-mode input[type="number"],
+        body.light-mode input[type="password"],
+        body.light-mode input[type="text"] {
+            background: var(--form-input-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        input:focus {
+            border-color: var(--secondary-accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(75, 0, 130, 0.4), inset 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        body.light-mode input:focus {
+            border-color: var(--secondary-accent);
+            box-shadow: 0 0 0 3px rgba(186, 85, 211, 0.3), inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        input[type="submit"] {
+            background-color: var(--secondary-accent);
+            color: var(--text-color);
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #360060;
+            transform: translateY(-3px);
+        }
+
+        body.light-mode input[type="submit"] {
+            background-color: var(--secondary-accent);
+            color: var(--text-color);
+        }
+        body.light-mode input[type="submit"]:hover {
+            background-color: #A34BB3;
+        }
+
+        .custom-message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .custom-message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .custom-message-box.success {
+            background-color: #e6ffe6;
+            color: #1a5e1a;
+            border: 1px solid #4CAF50;
+        }
+        .custom-message-box.error {
+            background-color: #ffe6e6;
+            color: #cc0000;
+            border: 1px solid #f44336;
+        }
+        body.light-mode .custom-message-box.success {
+            color: #2C0F4A;
+            background-color: rgba(186, 85, 211, 0.1);
+            border: 1px solid #BA55D3;
+        }
+        body.light-mode .custom-message-box.error {
+            color: #2C0F4A;
+            background-color: rgba(220, 20, 60, 0.1);
+            border: 1px solid crimson;
+        }
+        .custom-message-box .icon {
+            font-size: 20px;
+        }
+
+        /* Styles for theme toggle (icon-only button) */
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px; /* Keep fixed size for icon button */
+            height: 30px; /* Keep fixed size for icon button */
+            position: relative;
+            margin-right: 15px;
+        }
+
+        /* Styles for language toggle (text button with optional icon) */
+        .translation-toggle { /* This is the button itself */
+            font-family: "Roboto", sans-serif; /* From welcomeTai.php */
+            font-size: 14px; /* From welcomeTai.php */
+            font-weight: 500; /* From welcomeTai.php */
+            color: var(--text-color);
+            text-transform: uppercase; /* From welcomeTai.php */
+            border: 1px solid var(--text-color); /* From welcomeTai.php */
+            border-radius: 5px; /* From welcomeTai.php */
+            padding: 5px 8px; /* Allow content to dictate size */
+            transition: all 0.3s ease;
+            background: none;
+            cursor: pointer;
+            margin-right: 15px;
+            display: flex; /* Enable flexbox for icon and text alignment */
+            align-items: center;
+            gap: 5px; /* Space between icon and text */
+        }
+
+        body.light-mode .translation-toggle {
+            color: var(--text-color);
+            border-color: var(--text-color);
+        }
+
+        .translation-toggle:hover {
+            background-color: var(--primary-accent);
+            color: white;
+            border-color: var(--primary-accent);
+        }
+
+        /* Styles for the icons within the buttons */
+        .theme-icon {
+            width: 24px;
+            height: 24px;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            position: absolute; /* Keep absolute for theme icon */
+            opacity: 0;
+        }
+
+        .theme-icon.active-icon {
+            opacity: 1;
+        }
+
+        /* Ensure hover effects for theme toggle remain */
+        .theme-toggle:hover .theme-icon.active-icon {
+            transform: scale(1.1);
+        }
+
+        /* New rule for translation icon inside the language toggle button */
+        .translation-toggle .translation-icon { /* Target the image specifically here */
+            width: 18px; /* Smaller size for inline icon */
+            height: 18px;
+            position: static; /* Remove absolute positioning */
+            opacity: 1; /* Always visible */
+            transition: none; /* No animation needed for this icon */
+        }
+
+
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+            .navbar-container {
+                justify-content: center;
+            }
+            .navbar-button {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+            .navbar-logo {
+                width: 28px;
+                height: 28px;
+                margin-right: 8px;
+            }
+            body {
+                padding-top: 60px;
+            }
+            .main-content-area {
+                min-height: calc(100vh - 60px);
+            }
+            .form-card {
+                padding: 25px;
+                max-width: 90%;
+            }
+            .form-card h1 {
+                font-size: 26px;
+            }
+            input[type="number"], input[type="password"], input[type="text"], input[type="submit"] {
+                padding: 10px;
+                font-size: 15px;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            label {
+                margin-bottom: 6px;
+            }
+            body.light-mode .navbar-button {
+                color: var(--text-color);
+            }
+        }

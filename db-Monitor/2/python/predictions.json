@@ -1,0 +1,47 @@
+{
+    "server1": {
+        "predictions": {
+            "temperature": 20.872500000000002,
+            "humidity": 55.09
+        },
+        "alerts": []
+    },
+    "server2": {
+        "predictions": {
+            "temperature": 24.28846153846154,
+            "humidity": 47.076923076923066
+        },
+        "alerts": [
+            "Alert: Current temperature (28.1\u00b0C) exceeds 24\u00b0C!",
+            "Warning: Predicted temperature (24.3\u00b0C) may exceed 24\u00b0C in 30 min!"
+        ]
+    },
+    "server3": {
+        "predictions": {
+            "temperature": 21.52952380952381,
+            "humidity": 54.018095238095235
+        },
+        "alerts": [
+            "Alert: Current temperature (29.3\u00b0C) exceeds 24\u00b0C!"
+        ]
+    },
+    "server4": {
+        "predictions": {
+            "temperature": 24.94901960784314,
+            "humidity": 54.33986928104574
+        },
+        "alerts": [
+            "Alert: Current humidity (62.9%) exceeds 60%!",
+            "Warning: Predicted temperature (24.9\u00b0C) may exceed 24\u00b0C in 30 min!"
+        ]
+    },
+    "server5": {
+        "predictions": {
+            "temperature": 25.187747035573125,
+            "humidity": 52.04545454545454
+        },
+        "alerts": [
+            "Warning: Predicted temperature (25.2\u00b0C) may exceed 24\u00b0C in 30 min!"
+        ]
+    }
+}
